@@ -1,62 +1,190 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-  <head>
-<style media="screen">
-.btn-circle.btn-xl {
-  width: 70px;
-  height: 70px;
-  padding: 10px 16px;
-  border-radius: 35px;
-  font-size: 24px;
-  line-height: 1.33;
-}
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Admin Control Center | Aura Library</title>
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@6.5.95/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
 
-.btn-circle {
-  width: 30px;
-  height: 30px;
-  padding: 6px 0px;
-  border-radius: 15px;
-  text-align: center;
-  font-size: 12px;
-  line-height: 1.42857;
-}
+    <style type="text/css">
+        :root {
+            --aura-blue: #2563eb;
+            --aura-navy: #1e3a8a;
+            --aura-bg: #f0f4ff;
+        }
 
-.jumbotron{
-  margin-top: 0px;
-  margin-bottom: 0px;
-}
-.jumbotron h1{
-  text-align: center;
-}
+        /* --- STICKY FOOTER & OVERLAP FIX --- */
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
 
+        body {
+            display: flex;
+            flex-direction: column;
+            background-color: var(--aura-bg);
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+        }
 
-</style>
-  </head>
-  <body>
+        .main-content {
+            flex: 1 0 auto;
+            /* MOVES CONTENT DOWN: Adjusted for fixed navbars */
+            padding: 80px 40px 40px 40px; 
+        }
+
+        footer {
+            flex-shrink: 0;
+        }
+
+        /* --- FULL WIDTH DASHBOARD --- */
+        .welcome-banner {
+            background-color: #ffffff;
+            color: var(--aura-navy);
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            border: 1px solid #e2e8f0;
+            width: 100%;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+            font-size: 14px;
+        }
+
+        .dashboard-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px 40px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            width: 100%;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 15px;
+        }
+
+        .dashboard-header h1 {
+            font-weight: 800;
+            color: var(--aura-navy);
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .lead-text {
+            color: #64748b;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        /* 5-Column Action Grid */
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr); 
+            gap: 20px;
+        }
+
+        .action-item {
+            background: #f8fafc;
+            border: 2px solid #f1f5f9;
+            padding: 20px 10px;
+            border-radius: 16px;
+            text-decoration: none !important;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .action-item:hover {
+            border-color: var(--aura-blue);
+            background: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(37, 99, 235, 0.1);
+        }
+
+        .action-item i {
+            font-size: 2.2rem;
+            color: var(--aura-blue);
+            margin-bottom: 10px;
+        }
+
+        .action-item span {
+            font-weight: 700;
+            color: var(--aura-navy);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 1100px) {
+            .action-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .main-content { padding-top: 100px; padding-left: 15px; padding-right: 15px; }
+            .action-grid { grid-template-columns: repeat(2, 1fr); }
+            .dashboard-header { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
     {% include "library/navbaradmin.html" %}
-    <br>
-    <br>
-    <center><h3 style=" margin-bottom: 0px;"class = 'alert alert-success'>Welcome to Online library !</h3></center>
-    <div class="jumbotron"   style="    margin-bottom: 0px;">
-    <h1 class="display-4">Hello {{user.first_name}} !</h1>
-    <p class="lead">As you are Admin, you can add a book to library, view available book in library,
-       Issue books to students,
-      View issued book to students and many more ... !
 
-    </p>
-    <hr class="my-4">
-    <p>Option Available For You</p>
-    <div class="options" style="text-align:center">
-      <a href="addbook" class="btn btn-primary btn-lg active" role="button" aria-pressed="true">Add Book To Library</a><br><br>
-      <a href="viewbook" class="btn btn-primary btn-lg active" role="button" aria-pressed="true">View Available Book</a><br><br>
-      <a href="issuebook" class="btn btn-primary btn-lg active" role="button" aria-pressed="true">Issue New Book</a><br><br>
-      <a href="viewissuedbook" class="btn btn-primary btn-lg active" role="button" aria-pressed="true">View Issued Book</a><br><br>
-      <a href="viewstudent" class="btn btn-primary btn-lg active" role="button" aria-pressed="true">View Student</a>
+    <div class="main-content">
+        <div class="welcome-banner">
+            <i class="mdi mdi-shield-check mr-2 text-primary"></i> Authorized Admin Access: <strong>Aura Library Systems</strong>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-header">
+                <div>
+                    <h1>Hello, {{user.first_name}}!</h1>
+                    <p class="lead-text">Control panel for book inventory and circulation management.</p>
+                </div>
+                <div class="d-none d-md-block">
+                    <span class="badge badge-pill badge-primary p-2 px-3">Status: Active</span>
+                </div>
+            </div>
+            
+            <div class="action-grid">
+                <a href="addbook" class="action-item">
+                    <i class="mdi mdi-book-plus"></i>
+                    <span>Add Book</span>
+                </a>
+                <a href="viewbook" class="action-item">
+                    <i class="mdi mdi-view-list"></i>
+                    <span>View Books</span>
+                </a>
+                <a href="issuebook" class="action-item">
+                    <i class="mdi mdi-hand-pointing-right"></i>
+                    <span>Issue Book</span>
+                </a>
+                <a href="viewissuedbook" class="action-item">
+                    <i class="mdi mdi-history"></i>
+                    <span>Issued Logs</span>
+                </a>
+                <a href="viewstudent" class="action-item">
+                    <i class="mdi mdi-account-group"></i>
+                    <span>Students</span>
+                </a>
+            </div>
+        </div>
     </div>
-
-    </div>
-
 
     {% include "library/footer.html" %}
-  </body>
+
+</body>
 </html>

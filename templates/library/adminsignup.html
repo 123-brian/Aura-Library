@@ -1,137 +1,180 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-  <head>
+{% load static %}
+<html lang="en">
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Mohammad Burhan</title>
+    <title>Admin Registration | Aura Library</title>
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@6.5.95/css/materialdesignicons.min.css">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
-
-
-
-
-
-
-
-
-
 
     <style type="text/css">
-    	body {
-    		color: #aa082e;
-    	background-color:#b6bde7;
-    		font-family: 'Roboto', sans-serif;
-    	}
-        .form-control {
-    		border-color: #eee;
-            min-height: 41px;
-    		box-shadow: none !important;
-    	}
-        .form-control:focus {
-    		border-color: #5cd3b4;
-    	}
-        .form-control, .btn {
-            border-radius: 3px;
+        :root {
+            --aura-blue: #2563eb;
+            --aura-navy: #1e3a8a;
+            --aura-bg: #f0f4ff;
         }
-    	.signup-form {
-    		width: 500px;
-    		margin: 0 auto;
-    		padding: 30px 0;
-    	}
-        .signup-form h2 {
-    		color: #333;
-            margin: 0 0 30px 0;
-    		display: inline-block;
-    		padding: 0 30px 10px 0;
-    	    border-bottom: 3px solid #ffffff;
-        }
-        .signup-form form {
-    		color: #999;
-    		border-radius: 3px;
-        	margin-bottom: 15px;
-            background: #fff;
-            box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
-            padding: 30px;
-        }
-    	.signup-form .form-group {
-    		margin-bottom: 20px;
-    	}
-    	.signup-form label {
-    		font-weight: normal;
-    		font-size: 13px;
-    	}
-        .signup-form input[type="checkbox"] {
-    		margin-top: 2px;
-    	}
-        .signup-form .btn {
-            font-size: 16px;
-            font-weight: bold;
-    	background: #161df0;
-    		border: none;
-    		margin-top: 20px;
-    		min-width: 140px;
-        }
-    	.signup-form .btn:hover, .signup-form .btn:focus {
-    		background: #41cba9;
-            outline: none !important;
-    	}
-        .signup-form a {
-    		color: #2b04ff;
 
-    		text-decoration: underline;
-    	}
-    	.signup-form a:hover {
-    		text-decoration: none;
-    	}
-        .signup-form form a {
-    		color: #5cd3b4;
-    		text-decoration: none;
-    	}
-    	.signup-form form a:hover {
-    		text-decoration: underline;
-    	}
+        /* --- THE FOOTER FIX --- */
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column; /* Stacks components vertically */
+            background-color: var(--aura-bg);
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+        }
+
+        .main-content {
+            flex: 1 0 auto; /* This section grows to fill space, pushing footer down */
+        }
+
+        footer {
+            flex-shrink: 0; /* Ensures footer doesn't compress */
+        }
+        /* ---------------------- */
+
+        .status-banner {
+            background-color: #dcfce7;
+            color: #15803d;
+            padding: 10px;
+            border-radius: 12px;
+            font-weight: 700;
+            border: 1px solid #bbf7d0;
+            max-width: 800px;
+            margin: 20px auto 0;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .signup-form-container {
+            width: 95%;
+            max-width: 800px; /* Wide Layout matching Student page */
+            margin: 20px auto;
+            padding: 10px;
+        }
+
+        .glass-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 25px 40px; 
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .glass-card h2 {
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--aura-navy);
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        /* 2-Column Grid to reduce vertical height */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+
+        input[type="text"], input[type="password"], input[type="email"], select {
+            width: 100%;
+            height: 42px !important;
+            border-radius: 10px !important;
+            border: 2px solid #e2e8f0 !important;
+            padding: 8px 12px !important;
+            font-size: 14px !important;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--aura-blue) !important;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1) !important;
+            outline: none;
+        }
+
+        .btn-modern {
+            background: var(--aura-blue);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: 700;
+            width: 100%;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        .btn-modern:hover {
+            background: var(--aura-navy);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .signup-form-container { max-width: 100%; }
+        }
     </style>
+</head>
+<body>
 
-
-
-
-
-
-  </head>
-  <body>
     {% include "library/navbar.html" %}
-    <br>
-    <br>
-<center><h3 style=" margin-bottom: 0px;"class = 'alert alert-success'>Signup As Admin!</h3></center>
-    <div class="signup-form">
-        <form  method="post" class="form-horizontal">
 
-    			<center><h2>Admin Signup</h2></center>
+    <div class="main-content">
+        <div class="status-banner">
+            <i class="mdi mdi-shield-account mr-2"></i> Join Aura Library as Admin
+        </div>
 
-{% csrf_token %}
-            {% for field in form %}
-            <div class="form-group">
-              <label class="control-label col-xs-4">{{ field.label_tag }}</label>
-              <div class="col-xs-8">
-              {{ field }}
-               </div>
+        <div class="signup-form-container">
+            <div class="glass-card">
+                <center><h2>Admin Signup</h2></center>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="form-grid">
+                        {% for field in form %}
+                        <div class="form-group">
+                            <label>{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}
+                                <small class="text-danger font-weight-bold">{{ field.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <button type="submit" class="btn-modern">
+                        Sign Up <i class="mdi mdi-check-circle-outline ml-2"></i>
+                    </button>
+                </form>
+                
+                <div class="text-center mt-3 text-muted small">
+                    Already have an account? <a href="adminlogin" style="color: var(--aura-blue); font-weight:700;">Login here</a>
+                </div>
             </div>
-            {% endfor %}
-
-    		<div class="form-group">
-    			<div class="col-xs-8 col-xs-offset-4">
-            <button type="submit" class="btn btn-primary btn-lg">Sign Up</button>
-    			</div>
-    		</div>
-        </form>
-    	<div class="text-center">Already have an account? <a href="adminlogin">Login here</a></div>
+        </div>
     </div>
 
-
-
     {% include "library/footer.html" %}
-  </body>
+
+</body>
 </html>

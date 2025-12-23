@@ -1,41 +1,156 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-  <head>
+{% load static %}
+<html lang="en">
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-
+    <title>Student Portal | Aura Library</title>
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@6.5.95/css/materialdesignicons.min.css">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
 
-    <title>Mohammad Burhan</title>
-    <style media="screen">
-    .jumbotron{
-      margin-bottom: 0px;
-    }
-    .jumbotron h1{
-      text-align: center;
-    }
+    <style type="text/css">
+        :root {
+            --aura-blue: #2563eb;
+            --aura-navy: #1e3a8a;
+            --aura-bg: #f0f4ff;
+        }
+
+        /* --- STICKY FOOTER FIX --- */
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            background-color: var(--aura-bg);
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+        }
+
+        .main-content {
+            flex: 1 0 auto;
+            display: flex;
+            align-items: center; /* Centers the card vertically */
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        footer {
+            flex-shrink: 0;
+        }
+        /* ---------------------- */
+
+        .hero-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            max-width: 800px; /* Wide layout consistency */
+            width: 100%;
+            text-align: center;
+        }
+
+        .hero-card h1 {
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            color: var(--aura-navy);
+            margin-bottom: 15px;
+        }
+
+        .hero-card p.lead {
+            color: #64748b;
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #e2e8f0, transparent);
+            margin: 30px 0;
+            border: none;
+        }
+
+        /* Aura Button Styling */
+        .btn-aura {
+            border-radius: 12px;
+            padding: 12px 35px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            margin: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 180px;
+        }
+
+        .btn-signup {
+            background-color: var(--aura-blue);
+            color: white;
+            border: none;
+        }
+
+        .btn-signup:hover {
+            background-color: var(--aura-navy);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-login {
+            background-color: transparent;
+            color: var(--aura-blue);
+            border: 2px solid var(--aura-blue);
+        }
+
+        .btn-login:hover {
+            background-color: rgba(37, 99, 235, 0.05);
+            color: var(--aura-navy);
+            border-color: var(--aura-navy);
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+
+        .student-icon {
+            font-size: 3.5rem;
+            color: var(--aura-blue);
+            margin-bottom: 15px;
+        }
     </style>
+</head>
+<body>
 
-  </head>
-  <body>
-      {% include "library/navbar.html" %}
-<br><br>
-      <div class="jumbotron">
-        <h1 class="display-4">Hello, Student</h1>
-        <p class="lead">Welcome to Online Library Management System.</p>
-        <hr class="my-4">
-        <p>You can access various features after Login.</p>
-        <p class="lead">
-          <a class="btn btn-primary btn-lg" href="studentsignup" role="button">SignUp</a>
-          <a class="btn btn-primary btn-lg" href="studentlogin" role="button">Login</a>
-        </p>
-      </div>
+    {% include "library/navbar.html" %}
 
+    <div class="main-content">
+        <div class="hero-card">
+            <div class="student-icon">
+                <i class="mdi mdi-book-open-variant"></i>
+            </div>
+            <h1 class="display-4">Hello, Student</h1>
+            <p class="lead">Welcome to your digital gateway at <strong>Aura Library</strong>.</p>
+            
+            <hr class="divider">
+            
+            <p class="mb-4 text-muted">Browse our extensive collection, reserve books, and track your reading journey with ease.</p>
+            
+            <div class="d-flex flex-wrap justify-content-center">
+                <a class="btn btn-aura btn-signup" href="studentsignup" role="button">
+                    <i class="mdi mdi-account-plus mr-2"></i> Join Aura
+                </a>
+                <a class="btn btn-aura btn-login" href="studentlogin" role="button">
+                    <i class="mdi mdi-login-variant mr-2"></i> Member Login
+                </a>
+            </div>
+        </div>
+    </div>
 
-      {% include "library/footer.html" %}
-  </body>
+    {% include "library/footer.html" %}
+
+</body>
 </html>

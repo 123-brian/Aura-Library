@@ -2,71 +2,133 @@
 {% load static %}
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Navbar with Dropdown and Search Form</title>
-<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@6.5.95/css/materialdesignicons.min.css">
 
+    <style type="text/css">
+        /* MATCHING FOOTER GRADIENT */
+        .navbar {
+            background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%) !important;
+            padding: 12px 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            font-family: 'Inter', sans-serif;
+        }
 
-<style type="text/css">
-    .bs-example{
-        margin: 0px;
+        .navbar-brand {
+            font-weight: 800;
+            color: #ffffff !important;
+            font-size: 24px;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+        }
 
-    }
-.navbar-brand{
-  font-size: 20px;
-  font-family: sans-serif;
+        .navbar-brand i {
+            margin-right: 8px;
+            font-size: 28px;
+        }
 
-}
+        /* STUDENT NAV LINKS */
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 600;
+            font-size: 14px;
+            margin: 0 8px;
+            transition: 0.3s;
+        }
 
+        .nav-link:hover, .nav-item.show .nav-link {
+            color: #ffffff !important;
+        }
 
-</style>
+        /* DROPDOWN STYLING */
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-radius: 12px;
+            padding: 10px;
+            margin-top: 15px;
+        }
+
+        .dropdown-item {
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-weight: 600;
+            color: #1e3a8a;
+            font-size: 14px;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f0f7ff;
+            color: #2563eb;
+        }
+
+        /* LOGOUT BUTTON (Soft Red) */
+        .btn-logout {
+            background-color: #fff1f2;
+            color: #e11d48 !important;
+            border-radius: 10px;
+            padding: 6px 18px !important;
+            font-weight: 800;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-left: 15px;
+        }
+
+        .btn-logout:hover {
+            background-color: #ffe4e6;
+            transform: scale(1.05);
+            transition: 0.2s;
+        }
+
+        @media (max-width: 992px) {
+            .navbar { padding: 12px 20px; }
+            .btn-logout { margin-left: 0; margin-top: 10px; display: inline-block; }
+        }
+    </style>
 </head>
 <body>
 
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <a href="/" class="navbar-brand">
+        <i class="mdi mdi-book-open-variant"></i>HelperHero
+    </a>
+    
+    <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+        <span class="navbar-toggler-icon"></span>
+    </button>
 
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+        <div class="navbar-nav mx-auto">
+            <a href="/" class="nav-item nav-link active">Home</a>
 
-<div class="bs-example">
-    <nav class="navbar navbar-expand-md bg-dark navbar-dark fixed-top">
-        <a href="/" class="navbar-brand">Library Management</a>
-        <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
-            <div class="navbar-nav">
-                <a href="/" class="nav-item nav-link active">Home</a>
-
-
-                <!--for issuebook dropdown button-->
-                <div class="nav-item dropdown">
-                  <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Issue Book</a>
-                  <div class="dropdown-menu">
-                    <a href="viewissuedbookbystudent" class="dropdown-item">View Issued Book</a>
-                  </div>
+            <div class="nav-item dropdown">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">My Books</a>
+                <div class="dropdown-menu">
+                    <a href="viewissuedbookbystudent" class="dropdown-item">
+                        <i class="mdi mdi-bookmark-check mr-2"></i>View Issued Books
+                    </a>
                 </div>
-
-
             </div>
-
-            <div class="navbar-nav">
-                <a href="logout" class="nav-item nav-link">LOGOUT</a> &nbsp
-                <a href="/aboutus" class="nav-item nav-link">About Us</a>
-                <a href="contactus" class="nav-item nav-link">Contact Us</a>
-            </div>
-
-
-
-
         </div>
-    </nav>
-</div>
 
+        <div class="navbar-nav align-items-center">
+            <a href="/aboutus" class="nav-item nav-link">About Us</a>
+            <a href="contactus" class="nav-item nav-link">Contact Us</a>
+            <a href="logout" class="nav-item nav-link btn-logout">
+                <i class="mdi mdi-logout-variant mr-1"></i>Logout
+            </a>
+        </div>
+    </div>
+</nav>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
 
 </body>
 </html>

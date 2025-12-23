@@ -1,41 +1,151 @@
 <!DOCTYPE html>
 {% load static %}
-<html lang="en" dir="ltr">
-  <head>
+<html lang="en">
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Feedback | Aura Library</title>
 
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="{% static 'assets/vendors/mdi/css/materialdesignicons.min.css' %}">
 
+    <style>
+        :root {
+            --aura-blue: #2563eb;
+            --aura-navy: #1e3a8a;
+            --aura-soft: #f8fafc;
+        }
 
-    <title>Mohammad Burhan</title>
+        body {
+            background-color: var(--aura-soft);
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+        }
 
+        .feedback-header {
+            background: linear-gradient(135deg, var(--aura-navy) 0%, var(--aura-blue) 100%);
+            color: white;
+            padding: 60px 0 100px;
+            text-align: center;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+        }
 
-  </head>
-  <body>
+        .feedback-header h1 {
+            font-weight: 800;
+            letter-spacing: -1.5px;
+        }
+
+        /* Form Card Styling */
+        .feedback-container {
+            max-width: 600px;
+            margin: -60px auto 60px;
+            padding: 0 20px;
+        }
+
+        .feedback-card {
+            background: #ffffff;
+            border-radius: 30px;
+            padding: 45px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        .instruction-text {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Modernize Django Form Inputs */
+        .form-group label {
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #475569;
+        }
+
+        input[type="text"], input[type="email"], textarea {
+            width: 100%;
+            border-radius: 12px !important;
+            border: 2px solid #f1f5f9 !important;
+            padding: 12px 18px !important;
+            background: #f8fafc !important;
+            transition: all 0.3s ease;
+            margin-top: 5px;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--aura-blue) !important;
+            background: #fff !important;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1) !important;
+        }
+
+        .btn-send {
+            background: var(--aura-blue);
+            color: white !important;
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 700;
+            border: none;
+            transition: all 0.3s;
+            margin-top: 20px;
+            font-size: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-send:hover {
+            background: var(--aura-navy);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 20px -5px rgba(37, 99, 235, 0.4);
+        }
+    </style>
+</head>
+<body>
 
     {% include "library/navbar.html" %}
-<br><br>
 
-<center>
-        <h3 class = 'alert alert-success'>Send Us Your Valuable Feedback !</h3>
+    <div class="feedback-header">
+        <div class="container">
+            <h1>We Value Your Voice</h1>
+            <p class="lead opacity-75">Help us improve the Aura Library experience.</p>
+        </div>
+    </div>
 
-    <form method="POST">
-        <!-- Very Important csrf Token -->
-        {% csrf_token %}
-        <div class = "form-group">
-            <p>
-            <h3>{{ form.as_p }}</h3>
-        </p>
-            <br>
-            <input type="submit" value="Send Message" class = 'btn btn-primary btn-lg'>
+    <div class="feedback-container">
+        <div class="feedback-card">
+            <p class="instruction-text">Have a suggestion or found a bug? Send us a message and our team will get back to you.</p>
+            
+            <form method="POST">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    {% for field in form %}
+                        <div class="mb-4">
+                            <label>{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}
+                                <small class="text-danger">{{ field.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
                 </div>
+
+                <button type="submit" class="btn-send">
+                    <i class="mdi mdi-send mr-2"></i> Send Feedback
+                </button>
             </form>
-        </center>
+        </div>
+    </div>
+
     {% include "library/footer.html" %}
-  </body>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+</body>
 </html>

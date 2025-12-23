@@ -1,106 +1,189 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-  <head>
+{% load static %}
+<html lang="en">
+<head>
     <meta charset="utf-8">
-    <title></title>
-    <style media="screen">
-    table.redTable {
-border: 2px solid #A40808;
-background-color: #EEE7DB;
-width: 100%;
-text-align: center;
-border-collapse: collapse;
-}
-table.redTable td, table.redTable th {
-border: 1px solid #AAAAAA;
-padding: 3px 2px;
-}
-table.redTable tbody td {
-font-size: 13px;
-}
-table.redTable tr:nth-child(even) {
-background: #F5C8BF;
-}
-table.redTable thead {
-background: #A40808;
-}
-table.redTable thead th {
-font-size: 19px;
-font-weight: bold;
-color: #FFFFFF;
-text-align: center;
-border-left: 2px solid #A40808;
-}
-table.redTable thead th:first-child {
-border-left: none;
-}
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Issued Logs | Aura Library</title>
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@6.5.95/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
 
-table.redTable tfoot {
-font-size: 13px;
-font-weight: bold;
-color: #FFFFFF;
-background: #A40808;
-}
-table.redTable tfoot td {
-font-size: 13px;
-}
-table.redTable tfoot .links {
-text-align: right;
-}
-table.redTable tfoot .links a{
-display: inline-block;
-background: #FFFFFF;
-color: #A40808;
-padding: 2px 8px;
-border-radius: 5px;
-}
+    <style type="text/css">
+        :root {
+            --aura-blue: #2563eb;
+            --aura-navy: #1e3a8a;
+            --aura-bg: #f0f4ff;
+        }
+
+        /* --- STICKY FOOTER & NAVBAR FIX --- */
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            background-color: var(--aura-bg);
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+        }
+
+        .main-content {
+            flex: 1 0 auto;
+            padding: 100px 20px 40px 20px; 
+        }
+
+        footer {
+            flex-shrink: 0;
+        }
+
+        /* --- BALANCED CONTAINER --- */
+        .content-container {
+            width: 90%; /* Slightly wider to accommodate 7 columns */
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .status-banner {
+            background-color: var(--aura-navy);
+            color: #ffffff;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* --- MODERN TABLE STYLING --- */
+        .table-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            overflow-x: auto; /* Handle many columns on small screens */
+        }
+
+        .aura-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .aura-table thead th {
+            color: #64748b;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            padding: 15px;
+            border-bottom: 2px solid #f1f5f9;
+            background: #f8fafc;
+        }
+
+        .aura-table td {
+            padding: 15px;
+            vertical-align: middle;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+        }
+
+        .aura-table tbody tr:hover {
+            background-color: #f0f4ff;
+        }
+
+        /* Decorative Elements */
+        .student-name {
+            font-weight: 700;
+            color: var(--aura-navy);
+        }
+
+        .book-title {
+            color: var(--aura-blue);
+            font-weight: 600;
+        }
+
+        .fine-badge {
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 12px;
+        }
+
+        .fine-none { background: #dcfce7; color: #15803d; }
+        .fine-active { background: #fee2e2; color: #b91c1c; }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px;
+            background: white;
+            border-radius: 20px;
+        }
     </style>
-  </head>
-  <body>
+</head>
+<body>
+
     {% include "library/navbaradmin.html" %}
-    <br>
-    <br>
-    <h3 class="p-3 mb-2 bg-primary text-white" style = 'font-size: 50px;text-align:center;margin-bottom:0px;'>Issued books to Student !</h3>
 
-{% if li%}
-    <table class="redTable">
-    <thead>
-    <tr>
-    <th>Student Name</th>
-    <th>Student Enrollment</th>
-    <th>Book Name</th>
-    <th>Book Author</th>
-    <th>Issue Date</th>
-    <th>Expiry Date</th>
-    <th>Fine</th>
-    </tr>
-    </thead>
-    <tfoot>
-    <tr>
-    <td colspan="7">
-    <div class="links"></div>
-    </td>
-    </tr>
-    </tfoot>
-    <tbody>
-      {% for t in li %}
-        <tr>
-          <td>{{t.0}}</td>
-          <td>{{t.1}}</td>
-          <td>{{t.2}}</td>
-          <td>{{t.3}}</td>
-          <td>{{t.4}}</td>
-          <td>{{t.5}}</td>
-          <td>{{t.6}}</td>
-        </tr>
-        {%endfor%}
-    </tbody>
-    </table>
-    {%else%}
-    <h1> 0 book Issued</h1>
-    {%endif%}
+    <div class="main-content">
+        <div class="content-container">
+            
+            <div class="status-banner">
+                <i class="mdi mdi-clipboard-text-clock mr-2"></i> Book Circulation Logs
+            </div>
 
-    <br><br><br><br><br><br><br><br><br>
-  {% include "library/footer.html" %}
-  </body>
+            {% if li %}
+            <div class="table-card">
+                <table class="aura-table">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Enrollment</th>
+                            <th>Book Title</th>
+                            <th>Author</th>
+                            <th>Issued On</th>
+                            <th>Expiry Date</th>
+                            <th>Fine Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for t in li %}
+                        <tr>
+                            <td class="student-name">{{ t.0 }}</td>
+                            <td><small class="text-muted">{{ t.1 }}</small></td>
+                            <td class="book-title">{{ t.2 }}</td>
+                            <td>{{ t.3 }}</td>
+                            <td>{{ t.4 }}</td>
+                            <td>{{ t.5 }}</td>
+                            <td>
+                                {% if t.6 == "0" or t.6 == 0 or t.6 == "None" %}
+                                    <span class="fine-badge fine-none">₹ 0 (Clear)</span>
+                                {% else %}
+                                    <span class="fine-badge fine-active">₹ {{ t.6 }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="mdi mdi-book-open-page-variant-outline" style="font-size: 4rem; color: #cbd5e1;"></i>
+                <h3 class="mt-3 text-muted">No books currently issued.</h3>
+                <p class="text-muted">The circulation desk is clear.</p>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+    {% include "library/footer.html" %}
+
+</body>
 </html>

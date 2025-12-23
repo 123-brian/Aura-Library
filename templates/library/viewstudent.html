@@ -1,105 +1,195 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-  <head>
+{% load static %}
+<html lang="en">
+<head>
     <meta charset="utf-8">
-    <title></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Student Directory | Aura Library</title>
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@6.5.95/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
 
-    <style media="screen">
-    table.redTable {
-border: 2px solid #A40808;
-background-color: #EEE7DB;
-width: 100%;
-text-align: center;
-border-collapse: collapse;
-}
-table.redTable td, table.redTable th {
-border: 1px solid #AAAAAA;
-padding: 3px 2px;
-}
-table.redTable tbody td {
-font-size: 13px;
-}
-table.redTable tr:nth-child(even) {
-background: #F5C8BF;
-}
-table.redTable thead {
-background: #A40808;
-}
-table.redTable thead th {
-font-size: 19px;
-font-weight: bold;
-color: #FFFFFF;
-text-align: center;
-border-left: 2px solid #A40808;
-}
-table.redTable thead th:first-child {
-border-left: none;
-}
+    <style type="text/css">
+        :root {
+            --aura-blue: #2563eb;
+            --aura-navy: #1e3a8a;
+            --aura-bg: #f0f4ff;
+        }
 
-table.redTable tfoot {
-font-size: 13px;
-font-weight: bold;
-color: #FFFFFF;
-background: #A40808;
-}
-table.redTable tfoot td {
-font-size: 13px;
-}
-table.redTable tfoot .links {
-text-align: right;
-}
-table.redTable tfoot .links a{
-display: inline-block;
-background: #FFFFFF;
-color: #A40808;
-padding: 2px 8px;
-border-radius: 5px;
-}
+        /* --- STICKY FOOTER & NAVBAR FIX --- */
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            background-color: var(--aura-bg);
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+        }
+
+        .main-content {
+            flex: 1 0 auto;
+            padding: 100px 20px 40px 20px; 
+        }
+
+        footer {
+            flex-shrink: 0;
+        }
+
+        /* --- BALANCED CONTAINER --- */
+        .content-container {
+            width: 85%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .status-banner {
+            background-color: var(--aura-navy);
+            color: #ffffff;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 22px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* --- MODERN TABLE STYLING --- */
+        .table-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .aura-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .aura-table thead th {
+            color: #64748b;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            padding: 15px;
+            border-bottom: 2px solid #f1f5f9;
+            background: #f8fafc;
+        }
+
+        .aura-table td {
+            padding: 18px 15px;
+            vertical-align: middle;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 15px;
+        }
+
+        .aura-table tbody tr:hover {
+            background-color: #f0f4ff;
+            transition: 0.2s;
+        }
+
+        /* Student Specific Styles */
+        .student-name-cell {
+            font-weight: 700;
+            color: var(--aura-navy);
+            display: flex;
+            align-items: center;
+        }
+
+        .avatar-circle {
+            width: 35px;
+            height: 35px;
+            background-color: #dbeafe;
+            color: var(--aura-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 14px;
+        }
+
+        .branch-badge {
+            background: #f1f5f9;
+            color: #475569;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .enrollment-text {
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px;
+            background: white;
+            border-radius: 20px;
+        }
     </style>
-  </head>
-  <body>
+</head>
+<body>
+
     {% include "library/navbaradmin.html" %}
-    <br>
-    <br>
-    <h3 class="p-3 mb-2 bg-primary text-white" style = 'font-size: 50px;text-align:center;'>Student registered in Library !</h3>
 
-    {% if students%}
-<table class="redTable">
-<thead>
-<tr>
-<th>Name</th>
-<th>Enrollment</th>
-<th>Branch</th>
-</tr>
-</thead>
-<tfoot>
-<tr>
-<td colspan="3">
-<div class="links"></div>
-</td>
-</tr>
-</tfoot>
-<tbody>
-  {% for s in students %}
-    <tr>
-      <td>{{s.get_name}}</td>
-      <td>{{s.enrollment}}</td>
-      <td>{{s.branch}}</td>
+    <div class="main-content">
+        <div class="content-container">
+            
+            <div class="status-banner">
+                <i class="mdi mdi-account-group mr-2"></i> Registered Students Directory
+            </div>
 
-    </tr>
+            {% if students %}
+            <div class="table-card">
+                <table class="aura-table">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Enrollment No.</th>
+                            <th>Department / Branch</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in students %}
+                        <tr>
+                            <td class="student-name-cell">
+                                <div class="avatar-circle">
+                                    <i class="mdi mdi-account"></i>
+                                </div>
+                                {{s.get_name}}
+                            </td>
+                            <td class="enrollment-text">{{s.enrollment}}</td>
+                            <td><span class="branch-badge">{{s.branch}}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="mdi mdi-account-search-outline" style="font-size: 4rem; color: #cbd5e1;"></i>
+                <h3 class="mt-3 text-muted">No Students Registered</h3>
+                <p class="text-muted">Wait for students to sign up or check your database connection.</p>
+            </div>
+            {% endif %}
 
-  {% endfor %}
-</tbody>
-</table>
-{%else%}
-<h1> No Student Registered in Library</h1>
-{%endif%}
+        </div>
+    </div>
 
+    {% include "library/footer.html" %}
 
-
-<br><br><br><br><br><br>
-
-<br><br><br>
-  {% include "library/footer.html" %}
-  </body>
+</body>
 </html>

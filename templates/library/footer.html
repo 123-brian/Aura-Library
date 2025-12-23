@@ -1,79 +1,88 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    
+    <style>
+        /* This footer creates a solid, modern base for the page */
+        footer {
+            /* A suitable background color: Deep Navy to Black gradient */
+            background: linear-gradient(to bottom, #1e3a8a 0%, #0f172a 100%);
+            padding: 50px 0 30px 0;
+            margin: 0;
+            width: 100%;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            border-top: 4px solid #2563eb; /* Adds a "Brand Line" at the top */
+        }
 
+        .social-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
 
+        /* Fixed the circles from your screenshot */
+        .fa {
+            padding: 20px;
+            font-size: 24px;
+            width: 65px;
+            height: 65px;
+            text-align: center;
+            text-decoration: none !important;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+            color: white !important; /* This ensures the logo shows up */
+        }
 
-<style>
+        /* Brighter brand colors to contrast against the dark background */
+        .fa-facebook { background: #3B5998; }
+        .fa-whatsapp { background: #25d366; }
+        .fa-instagram { background: #E1306C; }
+        .fa-twitter { background: #1DA1F2; }
 
-/*---------------------------------------
-   Social section
------------------------------------------*/
-footer {
-    padding: 0px 0px 0px 0px;
-    background-color:black;
-    margin:0px;
-}
-.fa {
-  padding: 20px;
-  font-size: 23px;
-  width: 60px;
-  text-align: center;
-  text-decoration: none;
-  margin: 5px 2px;
-  border-radius: 50%;
-}
+        .fa:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            opacity: 1;
+        }
 
-.fa:hover {
-    opacity: 0.5;
-    text-decoration: none;
-}
+        .copyright-text {
+            text-align: center;
+            opacity: 0.8;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
 
-.fa-facebook {
-  background: #3B5998;
-  color: white;
-margin-top: 30px;
-}
-.fa-whatsapp {
-  background: #25d366;
-  color: white;
-}
-.fa-twitter {
-  background: #55ACEE;
-  color: white;
-}
-.fa-instagram {
-  background: #125688;
-  color: white;
-}
-
-p{text-align:center;
-
-}
-
-</style>
+        .brand-highlight {
+            color: #3b82f6;
+            font-weight: 800;
+        }
+    </style>
 </head>
+<body>
 
-<footer>
+    <footer>
+        <div class="social-container">
+            <a href="#" class="fa fa-facebook"></a>
+            <a href="https://api.whatsapp.com/send?phone=917036037203" class="fa fa-whatsapp"></a>
+            <a href="#" class="fa fa-instagram"></a>
+            <a href="#" class="fa fa-twitter"></a>
+        </div>
 
-  <p>
-  <a href="" class="fa fa-facebook"></a>
-  <a href="https://api.whatsapp.com/send?phone=917036037203&text=Hello%20Mohammad%20Burhan.%0d%0aHow%20are%20you%20%3f%0d%0aI%20came%20from%20your%20website.&source=&data=#" class="fa fa-whatsapp"></a>
-  <a href="" class="fa fa-instagram"></a>
-  <a href="" class="fa fa-twitter"></a>
-  </p>
+        <div class="copyright-text">
+            <p>
+                <span class="brand-highlight">AURA LIBRARY</span> &bull; 2025<br>
+                <small>Designed by Brian Oduor</small>
+            </p>
+        </div>
+    </footer>
 
-<br>
-  <div class="container">
-    <div class="row">
-               <div class="col-md-12 col-sm-12">
-                    <div style="color:#ffffff;"class="wow fadeInUp footer-copyright">
-                         <p>Made in India <br>
-                         Copyright &copy;   2022  Mohammad Burhan </p>
-                    </div>
-               </div>
-    </div>
-  </div>
-</footer>
-
+</body>
 </html>

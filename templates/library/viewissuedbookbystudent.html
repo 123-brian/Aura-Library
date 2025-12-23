@@ -1,149 +1,189 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-  <head>
+<html lang="en">
+<head>
     <meta charset="utf-8">
-    <title></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>My Issued Books | Aura Library</title>
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@6.5.95/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
 
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --dark-navy: #1e3a8a;
+            --soft-bg: #f8fafc;
+        }
 
-<style media="screen">
-table.redTable {
-border: 2px solid #A40808;
-background-color: #EEE7DB;
-width: 100%;
-text-align: center;
-border-collapse: collapse;
-}
-table.redTable td, table.redTable th {
-border: 1px solid #AAAAAA;
-padding: 3px 2px;
-}
-table.redTable tbody td {
-font-size: 13px;
-}
-table.redTable tr:nth-child(even) {
-background: #F5C8BF;
-}
-table.redTable thead {
-background: #A40808;
-}
-table.redTable thead th {
-font-size: 19px;
-font-weight: bold;
-color: #FFFFFF;
-text-align: center;
-border-left: 2px solid #A40808;
-}
-table.redTable thead th:first-child {
-border-left: none;
-}
+        /* STICKY FOOTER FIX */
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
 
-table.redTable tfoot {
-font-size: 13px;
-font-weight: bold;
-color: #FFFFFF;
-background: #A40808;
-}
-table.redTable tfoot td {
-font-size: 13px;
-}
-table.redTable tfoot .links {
-text-align: right;
-}
-table.redTable tfoot .links a{
-display: inline-block;
-background: #FFFFFF;
-color: #A40808;
-padding: 2px 8px;
-border-radius: 5px;
-}
-</style>
+        body {
+            display: flex;
+            flex-direction: column;
+            background-color: var(--soft-bg);
+            font-family: 'Inter', sans-serif;
+            color: #334155;
+        }
 
-  </head>
-  <body>
-  {% include "library/navbarstudent.html" %}<br><br>
-  <h3 class="p-3 mb-2 bg-primary text-white" style = 'font-size: 50px;text-align:center;'>Book Issued To You !</h3>
+        .main-content {
+            flex: 1 0 auto;
+            padding-top: 80px; /* Space for fixed navbar */
+        }
 
-<div class="row">
+        .page-header {
+            background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
 
-  <div class="col-lg-6" style="padding-right:0px;">
-    {% if li1%}
-    <table class="redTable">
-  <thead>
-  <tr>
-  <th>Name</th>
-  <th>Enrollment</th>
-  <th>Branch</th>
-    <th>Book Name</th>
-      <th>Book Author</th>
-  </tr>
-  </thead>
-  <tfoot>
-  <tr>
-  <td colspan="5">
-  <div class="links"></div>
-  </td>
-  </tr>
-  </tfoot>
-  <tbody>
-    {% for t in li1 %}
-<tr>
-  <td>  {{t.0}}</td>
-  <td>  {{t.1}}</td>
-  <td>  {{t.2}}</td>
-  <td>  {{t.3}}</td>
-  <td>  {{t.4}}</td>
-</tr>
+        .page-header h1 {
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin: 0;
+        }
 
-    {% endfor %}
-  </tbody>
-  </table>
+        .table-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            margin-bottom: 50px;
+            border: 1px solid #e2e8f0;
+        }
 
-</div>
+        .helper-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
 
-<div class="col-lg-6" style="padding-left:0px;">
+        .helper-table thead th {
+            background-color: #f8fafc;
+            color: var(--dark-navy);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            padding: 15px;
+            border-bottom: 2px solid #e2e8f0;
+        }
 
-      <table class="redTable">
-    <thead>
-    <tr>
-    <th>Issue Date</th>
-    <th>Expiry Date</th>
-    <th>Fine</th>
-    </tr>
-    </thead>
-    <tfoot>
-    <tr>
-    <td colspan="5">
-    <div class="links"></div>
-    </td>
-    </tr>
-    </tfoot>
-    <tbody>
-      {% for t in li2 %}
-<tr>
-  <td>  {{t.0}}</td>
-  <td>  {{t.1}}</td>
-  <td>  {{t.2}}</td>
-</tr>
+        .helper-table tbody td {
+            padding: 20px 15px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.95rem;
+            vertical-align: middle;
+        }
 
+        .helper-table tbody tr:hover {
+            background-color: #f8faff;
+            transition: 0.2s;
+        }
 
+        .badge-fine {
+            background-color: #fee2e2;
+            color: #ef4444;
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-weight: 800;
+            display: inline-block;
+        }
 
+        .no-records {
+            text-align: center;
+            padding: 80px 20px;
+        }
 
-      {% endfor %}
-    </tbody>
-    </table>
-    {%else%}
-    <h1> No book Issued to you</h1>
-    {%endif%}
+        .no-records i {
+            font-size: 5rem;
+            color: #cbd5e1;
+            display: block;
+            margin-bottom: 20px;
+        }
 
-</div></div>
+        footer {
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
 
+    {% include "library/navbarstudent.html" %}
 
+    <div class="main-content">
+        <div class="page-header">
+            <div class="container">
+                <h1><i class="mdi mdi-book-clock mr-2"></i>My Circulation History</h1>
+            </div>
+        </div>
 
+        <div class="container">
+            <div class="table-container">
+                {% if li1 %}
+                <div class="table-responsive">
+                    <table class="helper-table">
+                        <thead>
+                            <tr>
+                                <th>Book Details</th>
+                                <th>Author</th>
+                                <th>Issued On</th>
+                                <th>Due Date</th>
+                                <th>Fine (Ksh)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for book, dates in zip_data %}
+                            <tr>
+                                <td>
+                                    <div style="font-weight: 700; color: var(--dark-navy); font-size: 1rem;">{{ book.3 }}</div>
+                                    <div style="font-size: 0.8rem; color: #64748b; margin-top: 4px;">
+                                        <i class="mdi mdi-barcode-scan mr-1"></i> ISBN: {{ book.1 }}
+                                    </div>
+                                </td>
+                                <td><span class="text-muted">{{ book.4 }}</span></td>
+                                <td>{{ dates.0 }}</td>
+                                <td><span class="text-primary font-weight-bold">{{ dates.1 }}</span></td>
+                                <td>
+                                    {% if dates.2 > 0 %}
+                                        <span class="badge-fine">Ksh {{ dates.2 }}</span>
+                                    {% else %}
+                                        <span class="badge" style="background: #dcfce7; color: #15803d; padding: 6px 12px; border-radius: 8px; font-weight: 700;">
+                                            <i class="mdi mdi-check-circle mr-1"></i>No Fine
+                                        </span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="no-records">
+                    <i class="mdi mdi-book-open-variant"></i>
+                    <h2 class="text-muted font-weight-bold">No books issued to you.</h2>
+                    <p class="text-muted">Explore our catalog and visit the library to borrow your first book!</p>
+                    <a href="/" class="btn btn-primary btn-lg mt-3" style="border-radius: 12px; font-weight: 700;">
+                        Return to Dashboard
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
 
+    {% include "library/footer.html" %}
 
-
-<br><br><br><br><br><br>
-<br><br><br>
-  {% include "library/footer.html" %}
-  </body>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+</body>
 </html>
